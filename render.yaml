@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: circum-video-relay
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: BIND_HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 7860
+      - key: CHUNK_CACHE_MAX
+        value: "384"
+      - key: PREFETCH_CHUNKS
+        value: "8"
+      - key: TELEGRAM_API_ID
+        sync: false
+      - key: TELEGRAM_API_HASH
+        sync: false
+      - key: VIDEO_RELAY_KEY
+        sync: false
+      - key: TELEGRAM_STRING_SESSION
+        sync: false
+      - key: TELEGRAM_CATALOG_B64
+        sync: false
