@@ -359,7 +359,6 @@ async def make_app():
     app.router.add_get('/', health)
     app.router.add_get('/health', health)
     app.router.add_get('/video/{rid:[0-9a-f]{32}}', video)
-    app.router.add_head('/video/{rid:[0-9a-f]{32}}', video)
 
     async def cleanup(_):
         keepalive_task.cancel()
